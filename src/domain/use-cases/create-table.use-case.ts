@@ -4,7 +4,7 @@ export interface CreateTableUseCase {
 }
 export interface CreateTableOptions {
   base:number;
-  limit?: number;
+  limit: number;
 }
 
 
@@ -16,19 +16,14 @@ export class CreateTable implements CreateTableUseCase {
 
   execute({ base, limit }: CreateTableOptions){
 
-    const headerMessage = `
-=====================
-  Tabla del ${ base }
-=====================
-`
+
 
     let outputMessage = '';
 
-    for (let i = 1; i <= limit!; i++) {
-      outputMessage += `${base} x ${i} = ${base*i}\n`
+    for (let i = 1; i <= limit; i++) {
+      outputMessage += `${ base } x ${ i } = ${ base * i }`
+      if( i < limit ) outputMessage += '\n';
     }
-
-    outputMessage = headerMessage + outputMessage;
 
     return outputMessage;
   }

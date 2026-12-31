@@ -7,7 +7,7 @@ export default {
   testEnvironment: "node",
   extensionsToTreatAsEsm: ['.ts'],
   moduleNameMapper: {
-     "^@src/(.*)$": "<rootDir>/src/$1",
+     "^@src/(.*?)(\\.js)?$": "<rootDir>/src/$1",
   },
   transform: {
     ...tsJestTransformCfg,
